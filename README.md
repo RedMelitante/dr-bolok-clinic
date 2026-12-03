@@ -68,8 +68,16 @@ To change clinic hours, phone numbers, FAQs, service copy or articles, edit `src
 
 Copy `.env.example` to `.env` (or set it in your host's build settings):
 
-- `SITE_URL` — the site's absolute URL (e.g. `https://www.example.com`). Enables canonical
-  and absolute Open Graph URLs.
+- `SITE_URL` — optional. Canonical and Open Graph URLs default to `https://drbolok.com`;
+  set this only if the production domain changes.
+
+## SEO
+
+- Page titles and meta descriptions live in `src/data/seo.ts` (one entry per URL; the build
+  fails if a page is missing one).
+- Every page has a self-referencing canonical on `https://drbolok.com` with a trailing slash;
+  the 404 page is `noindex` with no canonical.
+- `public/_redirects` holds 301 redirects from old WordPress URLs to their new pages.
 
 ## Online booking
 

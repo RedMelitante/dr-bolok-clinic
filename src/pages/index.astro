@@ -2,7 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import StatCards from '../components/StatCards.astro';
 import FaqList from '../components/FaqList.astro';
-import { clinics, weekDays, maps, homeFaqs } from '../data/site';
+import { clinics, weekDays, maps, homeFaqs, routes } from '../data/site';
+import { seoFor } from '../data/seo';
 
 const dayBase = 'width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; ';
 
@@ -36,8 +37,7 @@ const jsonLd = {
 };
 ---
 <BaseLayout
-  title="Home — Dr. Vira Bolok, MD"
-  description="Dr. Viraliza June Abejuela Bolok is a board-certified pediatrician and neonatologist caring for newborns and children at Capitol University Medical Center and Maria Reyna–Xavier University Hospital in Cagayan de Oro."
+  {...seoFor(routes.home)}
   active="home"
   jsonLd={jsonLd}
 >

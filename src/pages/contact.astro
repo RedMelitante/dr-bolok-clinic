@@ -1,10 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { clinics } from '../data/site';
+import { clinics, routes } from '../data/site';
+import { seoFor } from '../data/seo';
 ---
 <BaseLayout
-  title="Contact — Dr. Vira Bolok, MD"
-  description="Call or text Dr. Vira’s clinic secretary at Capitol University Medical Center (0927 428 6149) or Maria Reyna–Xavier University Hospital (0935 289 4650) in Cagayan de Oro."
+  {...seoFor(routes.contact)}
   active="contact"
 >
 <section style="background: #F2F9F8; position: relative; overflow: hidden">

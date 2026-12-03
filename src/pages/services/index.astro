@@ -1,10 +1,11 @@
 ---
+import { routes } from '../../data/site';
+import { seoFor } from '../../data/seo';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageTitle from '../../components/PageTitle.astro';
 ---
 <BaseLayout
-  title="Services — Dr. Vira Bolok, MD"
-  description="Newborn and neonatal care, well-baby checkups, vaccinations, common childhood illnesses and high-risk infant follow-up with Dr. Vira Bolok in Cagayan de Oro."
+  {...seoFor(routes.services)}
   active="services"
 >
 <PageTitle title="Services" />

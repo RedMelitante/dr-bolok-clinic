@@ -245,7 +245,6 @@ const IMG = {
 export type Service = {
   slug: string;
   title: string;
-  pageTitle: string;
   href: string;
   headline: string;
   intro1: string;
@@ -272,7 +271,6 @@ export const services: Service[] = [
   {
     slug: 'newborn-neonatal-care',
     title: 'Newborn & Neonatal Care',
-    pageTitle: 'Newborn & Neonatal Care — Dr. Vira',
     href: routes.svcNewborn,
     headline: 'Expert Care From Your Baby’s First Day',
     intro1: 'The first days and weeks of life call for careful, specialized attention. As a board-certified neonatologist, Dr. Vira provides comprehensive newborn care — including for premature and high-risk infants — so parents can feel confident their baby is in capable hands from day one.',
@@ -296,7 +294,6 @@ export const services: Service[] = [
   {
     slug: 'well-baby-growth-monitoring',
     title: 'Well-Baby & Growth Monitoring',
-    pageTitle: 'Well-Baby & Growth Monitoring — Dr. Vira',
     href: routes.svcWellBaby,
     headline: 'Tracking Your Child’s Growth, Every Step of the Way',
     intro1: 'Regular well-baby visits are one of the most effective ways to catch health concerns early. Dr. Vira monitors your child’s weight, height, and developmental milestones at each stage, giving you clear guidance on what’s typical and what’s worth watching.',
@@ -320,7 +317,6 @@ export const services: Service[] = [
   {
     slug: 'child-vaccinations',
     title: 'Child Vaccinations & Immunization',
-    pageTitle: 'Child Vaccinations & Immunization — Dr. Vira',
     href: routes.svcVaccines,
     headline: 'Protecting Your Child Against Preventable Diseases',
     intro1: 'Vaccinations are one of the most effective ways to protect your child’s health. Dr. Vira provides complete childhood immunizations, following recommended vaccination schedules and taking time to explain each vaccine’s purpose and timing.',
@@ -344,7 +340,6 @@ export const services: Service[] = [
   {
     slug: 'common-childhood-illnesses',
     title: 'Common Childhood Illnesses',
-    pageTitle: 'Common Childhood Illnesses — Dr. Vira',
     href: routes.svcIllnesses,
     headline: 'Careful Care When Your Child Isn’t Feeling Well',
     intro1: 'From fevers to common infections, childhood illnesses can be worrying for any parent. Dr. Vira provides thorough evaluation and treatment for everyday pediatric health concerns, helping your child recover while keeping you informed at every step.',
@@ -368,7 +363,6 @@ export const services: Service[] = [
   {
     slug: 'high-risk-infant-follow-up',
     title: 'High-Risk Infant Follow-up',
-    pageTitle: 'High-Risk Infant Follow-up — Dr. Vira',
     href: routes.svcHighRisk,
     headline: 'Continued Care for Babies Who Needed Extra Support',
     intro1: 'Infants who required NICU admission or special newborn care often need continued, specialized monitoring after leaving the hospital. Dr. Vira provides ongoing follow-up for high-risk infants, tracking their growth and development closely during this critical period.',

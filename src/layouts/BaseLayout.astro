@@ -17,8 +17,14 @@ interface Props {
 
 const { title, description, active = '', image = '/images/vira-portrait.webp', jsonLd, noindex = false } = Astro.props;
 
-const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
-const ogImage = Astro.site ? new URL(image, Astro.site).href : image;
+// Self-referencing canonical: every page points to its own URL on the production
+// domain, always with the trailing slash the site uses (/about/, not /about).
+// The 404 page (noindex) gets none.
+const site = Astro.site ?? new URL('https://drbolok.com');
+const rawPath = Astro.url.pathname;
+const path = rawPath.endsWith('/') || /\.[a-z0-9]+$/i.test(rawPath) ? rawPath : rawPath + '/';
+const canonical = noindex ? undefined : new URL(path, site).href;
+const ogImage = new URL(image, site).href;
 ---
 <!doctype html>
 <html lang="en">
