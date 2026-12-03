@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { maps, phones, bookingBackendUrl } from '../data/site';
+import { maps, phones, bookingBackendUrl, routes } from '../data/site';
+import { seoFor } from '../data/seo';
 
 // Bookings go to the clinic's existing Google Apps Script backend (the same one the
 // previous WordPress site used), which keeps the clinic calendar in sync.
@@ -21,8 +22,7 @@ const steps = [
 ];
 ---
 <BaseLayout
-  title="Book an Appointment — Dr. Vira Bolok, MD"
-  description="Book an appointment with Dr. Vira at Capitol University Medical Center or Maria Reyna–Xavier University Hospital: choose a clinic, check available times and request your slot online."
+  {...seoFor(routes.book)}
   active="book"
 >
 <!-- MAKE AN APPOINTMENT -->

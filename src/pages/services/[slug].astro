@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import FaqList from '../../components/FaqList.astro';
 import { services, routes, phones, type Service } from '../../data/site';
+import { seoFor } from '../../data/seo';
 
 export function getStaticPaths() {
   return services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
@@ -27,7 +28,7 @@ const jsonLd = {
   about: { '@type': 'MedicalSpecialty', name: 'Pediatrics' },
 };
 ---
-<BaseLayout title={s.pageTitle} description={s.intro1} active="services" image={s.img1} jsonLd={jsonLd}>
+<BaseLayout {...seoFor(s.href)} active="services" image={s.img1} jsonLd={jsonLd}>
 <!-- HERO -->
 <section style="background: #F2F9F8; position: relative; overflow: hidden">
   <div aria-hidden="true" style="position: absolute; width: 360px; height: 360px; border-radius: 50%; background: #E1F1F0; right: -100px; bottom: -160px"></div>

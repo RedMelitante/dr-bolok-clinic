@@ -1,12 +1,12 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { blogOrder } from '../../data/site';
+import { blogOrder, routes } from '../../data/site';
+import { seoFor } from '../../data/seo';
 
 const chips = ['All', 'Vaccines', 'Growth & development', 'Childhood illnesses'];
 ---
 <BaseLayout
-  title="Blog — Dr. Vira Bolok, MD"
-  description="Simple, trustworthy guides for parents on newborn care, vaccines, growth and everyday childhood illnesses, from Dr. Vira’s clinic in Cagayan de Oro."
+  {...seoFor(routes.blog)}
   active="blog"
 >
 <!-- HERO -->

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { posts, routes, phones, type Post } from '../../data/site';
+import { seoFor } from '../../data/seo';
 
 export function getStaticPaths() {
   return Object.values(posts).map((p) => ({ params: { slug: p.slug }, props: { p } }));
@@ -18,13 +19,13 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
   headline: p.title,
-  description: p.excerpt,
+  description: seoFor(p.href).description,
   datePublished: p.isoDate,
   author: { '@type': 'Person', name: 'Queenelyn Mercado' },
   publisher: { '@type': 'Organization', name: 'Dr. Vira Bolok, MD' },
 };
 ---
-<BaseLayout title={`${p.title} — Dr. Vira`} description={p.excerpt} active="blog" image={p.img} jsonLd={jsonLd}>
+<BaseLayout {...seoFor(p.href)} active="blog" image={p.img} jsonLd={jsonLd}>
 <!-- ARTICLE HEADER -->
 <section style="background: #F2F9F8">
   <div style="max-width: 1200px; margin: 0 auto; padding: 28px 24px 0; display: flex; flex-direction: column; gap: 20px">

@@ -1,0 +1,7 @@
+# 301 redirects from old WordPress URLs to their new pages (Cloudflare static
+# assets format: <from> <to> <status>). Query strings (gclid, utm_*, fbclid)
+# are passed through.
+/book-now /book/ 301
+/book-now/ /book/ 301
+/a-simple-guide-to-your-babys-vaccination-schedule /blog/baby-vaccination-schedule/ 301
+/a-simple-guide-to-your-babys-vaccination-schedule/ /blog/baby-vaccination-schedule/ 301

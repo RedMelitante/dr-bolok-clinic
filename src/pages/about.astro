@@ -4,6 +4,7 @@ import PageTitle from '../components/PageTitle.astro';
 import StatCards from '../components/StatCards.astro';
 import FaqList from '../components/FaqList.astro';
 import { allFaqs, routes } from '../data/site';
+import { seoFor } from '../data/seo';
 
 const services = [
   { title: 'Newborn & Neonatal Care', href: routes.svcNewborn, desc: 'From routine newborn checkups to specialized care for premature and high-risk infants, Dr. Vira brings hospital-level neonatal expertise to every visit.', img: '/images/newborn-bassinet-n.webp', alt: 'A newborn resting in a hospital bassinet', pos: 'center 45%' },
@@ -29,8 +30,7 @@ const places = [
 ];
 ---
 <BaseLayout
-  title="About Dr. Vira — Dr. Vira Bolok, MD"
-  description="Meet Dr. Viraliza June Abejuela Bolok, MD — a board-certified pediatrician with a sub-specialty in neonatology, licensed since 2014 and caring for newborns and children across Cagayan de Oro."
+  {...seoFor(routes.about)}
   active="about"
   image="/images/vira-holding-baby.webp"
 >
